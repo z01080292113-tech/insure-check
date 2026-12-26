@@ -10,59 +10,76 @@
 <meta property="og:type" content="website">
 <style>
   :root {
-    --ground: #F6F7F9;
+    --ground: #F4F6F9;
     --card: #FFFFFF;
-    --fill: #F3F4F6;
-    --text: #111214;
-    --quiet: #5F656E;
-    --faint: #8D939C;
-    --key: #000000;
+    --fill: #EEF2F7;
+    --border: #E7ECF2;
+    --text: #111827;
+    --quiet: #5B6B7F;
+    --faint: #8A97A8;
+    --key: #0F1F33;
     --on-key: #FFFFFF;
+    --accent: #2D8A7B;
+    --accent-soft: #E1F1EE;
     --ok: #15803D;
-    --ok-bg: #DCFCE7;
+    --ok-bg: #E3F5E9;
     --warn: #B45309;
-    --warn-bg: #FEF3C7;
-    --bad: #C2410C;
-    --bad-bg: #FFEDD5;
-    --info: #1D4ED8;
-    --info-bg: #DBEAFE;
-    --tier-check-bg: #FDE7E4;
+    --warn-bg: #FDF1DF;
+    --bad: #B42318;
+    --bad-bg: #FCE9E7;
+    --info: #2F5D9A;
+    --info-bg: #E8F0FA;
+    --tier-check-bg: #FCE9E7;
     --tier-check-fg: #B42318;
-    --tier-opt-bg: #FFE8D2;
+    --tier-opt-bg: #FDF1DF;
     --tier-opt-fg: #B45309;
-    --tier-keep-bg: #DCFCE7;
+    --tier-keep-bg: #E3F5E9;
     --tier-keep-fg: #15803D;
     --kakao: #FEE500;
     --kakao-text: #191919;
-    --ring: #111214;
+    --ring: #2D8A7B;
+    --track: #E8ECF0;
+    --cancer: #2D8A7B;
+    --brain: #4E73A8;
+    --heart: #C29542;
+    --life: #5F6F84;
+    --cost: #64748B;
     --radius-card: 20px;
     --radius-inner: 12px;
+    --shadow-card: 0 1px 2px rgba(15, 31, 51, .04);
+    --shadow-hero: 0 16px 38px rgba(15, 31, 51, .22);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --ground: #101114;
-      --card: #1B1D22;
-      --fill: rgb(255 255 255 / .08);
-      --text: #F4F5F7;
-      --quiet: #B6BAC4;
-      --faint: #7E8490;
-      --key: #F4F5F7;
-      --on-key: #111214;
-      --ok: #4ADE80;
-      --ok-bg: rgb(74 222 128 / .16);
-      --warn: #FBBF24;
-      --warn-bg: rgb(251 191 36 / .18);
-      --bad: #FDBA74;
-      --bad-bg: rgb(253 186 116 / .20);
-      --info: #60A5FA;
-      --info-bg: rgb(96 165 250 / .18);
-      --tier-check-bg: rgb(248 113 113 / .22);
-      --tier-check-fg: #FCA5A5;
-      --tier-opt-bg: rgb(251 146 60 / .22);
-      --tier-opt-fg: #FDBA74;
-      --tier-keep-bg: rgb(74 222 128 / .18);
-      --tier-keep-fg: #4ADE80;
-      --ring: #F4F5F7;
+      --ground: #0E1319;
+      --card: #161D27;
+      --fill: #1E2733;
+      --border: #2A3644;
+      --text: #F2F5F8;
+      --quiet: #A9B6C6;
+      --faint: #7C8A9B;
+      --key: #E8EEF5;
+      --on-key: #0F1F33;
+      --accent: #5EEAD4;
+      --accent-soft: #17332F;
+      --ok: #6EE7A0;
+      --ok-bg: #15301F;
+      --warn: #F5BE6B;
+      --warn-bg: #33260F;
+      --bad: #F6A39A;
+      --bad-bg: #3A1A17;
+      --info: #8FB8EE;
+      --info-bg: #16263C;
+      --tier-check-bg: #3A1A17;
+      --tier-check-fg: #F6A39A;
+      --tier-opt-bg: #33260F;
+      --tier-opt-fg: #F5BE6B;
+      --tier-keep-bg: #15301F;
+      --tier-keep-fg: #6EE7A0;
+      --ring: #5EEAD4;
+      --track: #243140;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, .3);
+      --shadow-hero: 0 16px 38px rgba(0, 0, 0, .45);
     }
   }
 
@@ -91,12 +108,39 @@
     .w-tabs { grid-area: tabs; }
     .w-source { grid-area: source; }
     .col-left { grid-area: left; }
-    .col-right { grid-area: right; position: sticky; top: 24px; }
+    .col-right { grid-area: right; }
   }
 
-  .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 2px 4px; }
-  .page-title { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
-  .page-sub { margin: 3px 0 0; font-size: 13px; color: var(--quiet); }
+  /* Deep navy hero card */
+  .hero {
+    position: relative;
+    background: linear-gradient(155deg, #1C3350 0%, #13273F 46%, #0D1B2E 100%);
+    color: #FFFFFF; border-radius: 24px; padding: 24px 22px 20px;
+    box-shadow: var(--shadow-hero); overflow: hidden;
+  }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .hero-label { margin: 0; font-size: 12.5px; font-weight: 600; letter-spacing: .18em; color: #94A8BF; }
+  .hero-reset {
+    appearance: none; border: 1px solid rgba(148, 168, 191, .34); background: rgba(255, 255, 255, .06);
+    color: #D5DFEA; min-height: 44px; padding: 0 14px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; flex-shrink: 0;
+  }
+  .hero-reset:active { transform: scale(.96); }
+  .hero-title { margin: 12px 0 0; font-size: 29px; line-height: 1.27; font-weight: 800; letter-spacing: -0.025em; color: #FFFFFF; }
+  .hero-sub { margin: 10px 0 0; font-size: 14.5px; line-height: 1.5; color: #B9C8D9; }
+  .hero-rule { height: 1px; background: rgba(148, 168, 191, .28); margin: 22px 0 18px; }
+  .hero-brand { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .hero-brand-name { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; color: #EEF3F8; }
+  .hero-shield { width: 26px; height: 26px; color: #5EEAD4; flex-shrink: 0; }
+  @media (min-width: 860px) {
+    .hero { padding: 34px 38px 28px; }
+    .hero-title { font-size: 38px; margin-top: 16px; }
+    .hero-sub { font-size: 16px; }
+    .hero-rule { margin: 28px 0 22px; }
+    .hero-brand-name { font-size: 18px; }
+    .hero-shield { width: 30px; height: 30px; }
+  }
 
   .icon-btn {
     appearance: none; border: none; background: var(--fill); color: var(--text);
@@ -111,16 +155,17 @@
   .mode-tabs-wrap { position: sticky; top: 0; z-index: 30; background: var(--ground); padding: 4px 0 6px; margin: -4px 0 -6px; }
   .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .mode-tab {
-    appearance: none; border: none; background: var(--card); color: var(--quiet);
+    appearance: none; border: 1px solid var(--border); background: var(--card); color: var(--quiet);
     border-radius: 18px; padding: 12px 14px; min-height: 62px; min-width: 0;
     display: flex; align-items: center; gap: 10px; text-align: left; font: inherit; cursor: pointer;
-    transition: transform 110ms ease-out, background 150ms ease-out, color 150ms ease-out;
+    box-shadow: var(--shadow-card);
+    transition: transform 110ms ease-out, background 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
   }
   .mode-tab:active { transform: scale(.98); }
   .mode-tab .tab-icon { width: 26px; height: 26px; flex-shrink: 0; }
-  .mode-tab .tab-icon.simple { color: #16A34A; }
-  .mode-tab .tab-icon.detail { color: #2563EB; }
-  .mode-tab.active { background: var(--key); color: var(--on-key); }
+  .mode-tab .tab-icon.simple { color: #2D8A7B; }
+  .mode-tab .tab-icon.detail { color: #4E73A8; }
+  .mode-tab.active { background: var(--key); color: var(--on-key); border-color: var(--key); }
   .mode-tab.active .tab-icon { color: var(--on-key); }
   .mode-tab .tab-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .mode-tab .tab-name { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
@@ -149,52 +194,87 @@
     .src-btn { padding: 0 16px; white-space: nowrap; }
   }
 
-  .card { background: var(--card); border-radius: var(--radius-card); padding: 18px; min-width: 0; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card);
+    padding: 18px; min-width: 0; box-shadow: var(--shadow-card);
+  }
   .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
   .card-title { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
   .card-sub { font-size: 12px; color: var(--quiet); white-space: nowrap; }
 
-  .hero {
-    background: radial-gradient(120% 100% at 15% 0%, #374393 0%, transparent 60%), radial-gradient(90% 90% at 90% 100%, #1F5B6B 0%, transparent 62%), #14182A;
-    color: #FFFFFF; border-radius: var(--radius-card); padding: 22px 20px 20px; overflow: hidden;
+  /* Score card: donut + category bars */
+  .score-card { padding: 20px 18px 20px; }
+  .score-caption { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+  .score-main { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+  .donut { position: relative; width: 112px; height: 112px; flex-shrink: 0; }
+  .donut svg { display: block; width: 100%; height: 100%; }
+  .donut-track { stroke: var(--track); }
+  .donut-ring { stroke: var(--accent); transition: stroke-dashoffset 800ms cubic-bezier(.22, .8, .3, 1); }
+  .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .donut-num { font-size: 31px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--text); }
+  .donut-lbl { margin-top: 5px; font-size: 11px; font-weight: 600; color: var(--quiet); }
+  .score-summary { min-width: 0; flex: 1; }
+  .score-title { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+  .score-desc { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+  .score-pill { display: inline-flex; align-items: center; margin-top: 10px; font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; letter-spacing: -0.01em; }
+  .score-pill.green { background: var(--tier-keep-bg); color: var(--tier-keep-fg); }
+  .score-pill.amber { background: var(--tier-opt-bg); color: var(--tier-opt-fg); }
+  .score-pill.rose { background: var(--tier-check-bg); color: var(--tier-check-fg); }
+  .score-pill.neutral { background: var(--fill); color: var(--quiet); }
+  .score-divider { height: 1px; background: var(--border); margin: 18px 0 16px; }
+  @media (min-width: 400px) {
+    .donut { width: 128px; height: 128px; }
+    .donut-num { font-size: 36px; }
+    .donut-lbl { font-size: 11.5px; }
+    .score-main { gap: 16px; }
+    .score-title { font-size: 19px; }
   }
-  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .hero-label { font-size: 13px; color: rgb(255 255 255 / .78); margin: 0; }
-  .hero-badge {
-    font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
-    background: rgb(255 255 255 / .18); color: #FFFFFF; white-space: nowrap;
+  @media (max-width: 359px) {
+    .donut { width: 100px; height: 100px; }
+    .donut-num { font-size: 27px; }
+    .score-main { gap: 12px; }
   }
-  .hero-amount { margin: 8px 0 0; font-size: 38px; font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; color: #FFFFFF; }
-  .hero-amount .unit { font-size: 21px; font-weight: 600; color: rgb(255 255 255 / .78); margin-left: 3px; }
-  .hero-empty { font-size: 24px; font-weight: 700; color: rgb(255 255 255 / .82); letter-spacing: 0; }
-  .hero-meta { margin: 8px 0 0; font-size: 13px; color: rgb(255 255 255 / .84); line-height: 1.48; }
 
-  .gauge-wrap { margin-top: 15px; }
-  .gauge-track { height: 8px; border-radius: 999px; background: rgb(255 255 255 / .22); overflow: hidden; }
-  .gauge-fill { height: 100%; border-radius: 999px; background: #FFFFFF; transition: width 180ms ease-out; }
-  .gauge-labels { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: rgb(255 255 255 / .72); }
+  .bar-list { display: flex; flex-direction: column; gap: 15px; }
+  .bar-row { min-width: 0; }
+  .bar-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .bar-label { font-size: 13.5px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+  .bar-score { font-size: 13.5px; font-weight: 700; color: var(--text); white-space: nowrap; }
+  .bar-score.empty { font-weight: 600; color: var(--faint); }
+  .bar-track { height: 8px; border-radius: 999px; background: var(--track); margin-top: 8px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; width: 0%; transition: width 800ms cubic-bezier(.22, .8, .3, 1); }
+  .bar-fill.c-cancer { background: var(--cancer); }
+  .bar-fill.c-brain { background: var(--brain); }
+  .bar-fill.c-heart { background: var(--heart); }
+  .bar-fill.c-life { background: var(--life); }
+  .bar-fill.c-cost { background: var(--cost); }
 
-  .axes {
-    margin-top: 16px; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / .14);
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px;
-  }
-  .axis-row { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-  .axis-top { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; color: rgb(255 255 255 / .88); }
-  .axis-top strong { color: #FFFFFF; font-weight: 700; white-space: nowrap; }
-  .axis-track { height: 6px; border-radius: 999px; background: rgb(255 255 255 / .18); overflow: hidden; }
-  .axis-fill { height: 100%; border-radius: 999px; background: #FFFFFF; transition: width 200ms ease-out; }
-
-  /* Result summary card (3-tier priority) */
-  .result-card { padding: 22px 20px 20px; }
-  .result-source { margin: 0; font-size: 12px; color: var(--quiet); }
-  .result-title { margin: 5px 0 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
-  .result-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  /* Monthly premium ratio card */
+  .status-pill { display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+  .status-pill.good { background: var(--tier-keep-bg); color: var(--tier-keep-fg); }
+  .status-pill.warn { background: var(--tier-opt-bg); color: var(--tier-opt-fg); }
+  .status-pill.bad { background: var(--tier-check-bg); color: var(--tier-check-fg); }
+  .status-pill.idle { background: var(--fill); color: var(--quiet); }
+  .ratio-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .stat-label { margin: 0; font-size: 12.5px; color: var(--quiet); }
   .stat-value { margin: 4px 0 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
   .stat-value .stat-unit { font-size: 17px; font-weight: 700; margin-left: 2px; letter-spacing: 0; }
   .stat-empty { font-size: 18px; font-weight: 700; color: var(--faint); letter-spacing: 0; }
-  .result-divider { height: 1px; background: color-mix(in srgb, var(--quiet) 16%, transparent); margin: 18px 0 16px; }
-  .tier-group + .tier-divider { height: 1px; background: color-mix(in srgb, var(--quiet) 12%, transparent); margin: 16px 0; }
+  .ratio-comment { margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+  .gauge-wrap { margin-top: 14px; }
+  .gauge-track { height: 8px; border-radius: 999px; background: var(--track); overflow: hidden; }
+  .gauge-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 500ms ease-out, background 200ms ease-out; }
+  .gauge-fill.tone-warn { background: var(--heart); }
+  .gauge-fill.tone-bad { background: var(--bad); }
+  .gauge-fill.tone-idle { background: var(--faint); }
+  .gauge-labels { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: var(--faint); }
+
+  /* Result summary card (3-tier priority) */
+  .result-card { padding: 20px 18px 18px; }
+  .result-source { margin: 0; font-size: 12px; color: var(--quiet); }
+  .result-title { margin: 5px 0 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  .result-divider { height: 1px; background: var(--border); margin: 18px 0 16px; }
+  .tier-group + .tier-divider { height: 1px; background: var(--border); margin: 16px 0; }
   .tier-badge { display: inline-block; font-size: 12.5px; font-weight: 800; padding: 5px 12px; border-radius: 999px; letter-spacing: -0.01em; }
   .tier-badge.check { background: var(--tier-check-bg); color: var(--tier-check-fg); }
   .tier-badge.optional { background: var(--tier-opt-bg); color: var(--tier-opt-fg); }
@@ -207,7 +287,7 @@
   .tier-meta { color: var(--quiet); font-size: 12.5px; font-weight: 500; }
   .tier-empty { font-size: 13px; color: var(--faint); padding-left: 14px; line-height: 1.42; }
   .tier-footnote {
-    margin: 16px 0 0; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--quiet) 14%, transparent);
+    margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--border);
     font-size: 12.5px; color: var(--quiet); line-height: 1.5;
   }
 
@@ -218,9 +298,9 @@
   .field {
     appearance: none; width: 100%; min-width: 0; min-height: 46px; padding: 10px 42px 10px 14px;
     font: inherit; font-size: 16px; font-weight: 700; color: var(--text);
-    background: var(--fill); border: none; border-radius: var(--radius-inner); outline: none; text-align: right;
+    background: var(--fill); border: 1px solid transparent; border-radius: var(--radius-inner); outline: none; text-align: right;
   }
-  .field:focus { box-shadow: 0 0 0 2px var(--ring); }
+  .field:focus { border-color: var(--ring); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ring) 28%, transparent); }
   .amount-unit { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--quiet); pointer-events: none; }
 
   .sub-section { margin-top: 13px; }
@@ -233,7 +313,7 @@
   .chip:active { transform: scale(.96); }
   .chip.on { background: var(--key); color: var(--on-key); }
 
-  .q-block { padding: 12px 0; border-top: 1px solid color-mix(in srgb, var(--quiet) 16%, transparent); }
+  .q-block { padding: 12px 0; border-top: 1px solid var(--border); }
   .q-block:first-of-type { padding-top: 2px; border-top: none; }
   .q-block:last-of-type { padding-bottom: 2px; }
   .q-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -314,7 +394,7 @@
   .btn-sub { background: var(--fill); color: var(--text); }
 
   /* CTA + Branding Card */
-  .cta-card { border: 1px solid color-mix(in srgb, var(--quiet) 18%, transparent); }
+  .cta-card { border: 1px solid var(--border); }
   .cta-title { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
   .cta-desc { margin: 8px 0 16px; font-size: 13.5px; color: var(--quiet); line-height: 1.5; }
   .btn-kakao {
@@ -322,7 +402,7 @@
     min-height: 50px; border-radius: 14px;
   }
   .brand-row {
-    margin-top: 16px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--quiet) 15%, transparent);
+    margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
     display: flex; align-items: center; gap: 12px;
   }
   .avatar {
@@ -334,8 +414,8 @@
 
   .notice { font-size: 12px; color: var(--quiet); line-height: 1.52; padding: 2px 4px; text-align: center; }
   .notice-top {
-    margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--fill);
-    color: var(--quiet); font-size: 12px; line-height: 1.5;
+    margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--border);
+    color: var(--quiet); font-size: 12px; line-height: 1.5; box-shadow: var(--shadow-card);
   }
 
   .toast {
@@ -350,15 +430,21 @@
 </head>
 <body>
 <div class="wrap">
-  <header class="header w-header">
-    <div>
-      <h1 class="page-title">보험 자가진단기</h1>
-      <p class="page-sub">소득·가족 상황에 맞춘 참고용 보장 점검 &amp; 용어 설명</p>
+  <header class="hero w-header span-all">
+    <div class="hero-top">
+      <p class="hero-label">INSURANCE CHECK</p>
+      <button id="resetBtn" class="hero-reset" type="button" aria-label="예시값으로 초기화">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>초기화</span>
+      </button>
     </div>
-    <button id="resetBtn" class="icon-btn" type="button" aria-label="예시값으로 초기화">
-      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-      <span>초기화</span>
-    </button>
+    <h1 class="hero-title">내 보험, 잘 가입되어 있을까?</h1>
+    <p class="hero-sub">내 상황에 맞는 보험 보장을 점검해 보세요.</p>
+    <div class="hero-rule"></div>
+    <div class="hero-brand">
+      <p class="hero-brand-name">천진원 보험설계사</p>
+      <svg class="hero-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.4c0 4.4 2.9 7.7 7 9.6 4.1-1.9 7-5.2 7-9.6V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+    </div>
   </header>
 
   <div class="w-notice span-all">
@@ -482,11 +568,58 @@
 
   <!-- Right Column: Report + Image Save + Branding CTA -->
   <div class="col col-right">
-    <!-- 3-tier priority result card -->
-    <section class="card result-card" aria-label="나의 보험 보장 점검 결과">
-      <p id="resultSource" class="result-source">예시 데이터 미리보기 중 · 가상 고객 기준</p>
-      <h2 class="result-title">나의 보험 보장 점검 결과</h2>
-      <div class="result-stats">
+    <!-- Reference score card: donut + category bars -->
+    <section class="card score-card" aria-label="보장분석 참고 점수">
+      <p id="scoreCaption" class="score-caption">보장분석 결과 예시</p>
+      <div class="score-main">
+        <div class="donut" role="img" aria-label="참고 점수">
+          <svg viewBox="0 0 140 140" aria-hidden="true">
+            <circle class="donut-track" cx="70" cy="70" r="58" fill="none" stroke-width="12"/>
+            <circle id="scoreRing" class="donut-ring" cx="70" cy="70" r="58" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="364.42" stroke-dashoffset="364.42" transform="rotate(-90 70 70)"/>
+          </svg>
+          <div class="donut-center">
+            <span id="scoreNum" class="donut-num">–</span>
+            <span id="scoreNumLabel" class="donut-lbl">입력 전</span>
+          </div>
+        </div>
+        <div class="score-summary">
+          <h2 id="scoreTitle" class="score-title">조건을 입력해 주세요</h2>
+          <p id="scoreDesc" class="score-desc">소득·보험료와 보장 항목을 입력하면 참고 점수를 계산해 드려요.</p>
+          <span id="scorePill" class="score-pill neutral">입력하면 바로 계산</span>
+        </div>
+      </div>
+      <div class="score-divider"></div>
+      <div id="barsBox" class="bar-list">
+        <div class="bar-row">
+          <div class="bar-head"><span class="bar-label">암 보장</span><span id="barCancerScore" class="bar-score empty">입력 전</span></div>
+          <div class="bar-track"><div id="barCancerFill" class="bar-fill c-cancer" style="width:0%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span class="bar-label">뇌혈관 보장</span><span id="barBrainScore" class="bar-score empty">입력 전</span></div>
+          <div class="bar-track"><div id="barBrainFill" class="bar-fill c-brain" style="width:0%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span class="bar-label">심장질환 보장</span><span id="barHeartScore" class="bar-score empty">입력 전</span></div>
+          <div class="bar-track"><div id="barHeartFill" class="bar-fill c-heart" style="width:0%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span class="bar-label">수술·간병·생활</span><span id="barLifeScore" class="bar-score empty">입력 전</span></div>
+          <div class="bar-track"><div id="barLifeFill" class="bar-fill c-life" style="width:0%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span class="bar-label">비용 적정성</span><span id="barCostScore" class="bar-score empty">입력 전</span></div>
+          <div class="bar-track"><div id="barCostFill" class="bar-fill c-cost" style="width:0%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Monthly premium ratio -->
+    <section class="card ratio-card" aria-label="월 보험료 비중">
+      <div class="card-head">
+        <h2 class="card-title">월 보험료 비중</h2>
+        <span id="ratioBadge" class="status-pill good">안정 구간</span>
+      </div>
+      <div class="ratio-stats">
         <div>
           <p class="stat-label">월 납입 보험료</p>
           <p id="statPremium" class="stat-value">240,000<span class="stat-unit">원</span></p>
@@ -496,6 +629,17 @@
           <p id="statRatio" class="stat-value">6.9<span class="stat-unit">%</span></p>
         </div>
       </div>
+      <p id="ratioComment" class="ratio-comment"></p>
+      <div class="gauge-wrap">
+        <div class="gauge-track"><div id="gaugeFill" class="gauge-fill" style="width:0%"></div></div>
+        <div class="gauge-labels"><span>0%</span><span>참고 5~10%</span><span>15%</span><span>20%+</span></div>
+      </div>
+    </section>
+
+    <!-- 3-tier priority result card -->
+    <section class="card result-card" aria-label="나의 보험 보장 점검 결과">
+      <p id="resultSource" class="result-source">예시 데이터 미리보기 중 · 가상 고객 기준</p>
+      <h2 class="result-title">나의 보험 보장 점검 결과</h2>
       <div class="result-divider"></div>
       <div class="tier-group">
         <span class="tier-badge check">우선 확인</span>
@@ -512,20 +656,6 @@
         <ul id="tierKeep" class="tier-list"></ul>
       </div>
       <p class="tier-footnote">보험료 인상보다 현재 가입한 보험의 보장 범위와 중복 여부를 먼저 확인하세요.</p>
-    </section>
-
-    <section class="hero" aria-label="종합 진단 결과">
-      <div class="hero-top">
-        <p class="hero-label">소득 대비 월 보험료 비중</p>
-        <span id="ratioBadge" class="hero-badge">적정 구간</span>
-      </div>
-      <p id="ratioValue" class="hero-amount">0.0<span class="unit">%</span></p>
-      <p id="ratioComment" class="hero-meta"></p>
-      <div class="gauge-wrap">
-        <div class="gauge-track"><div id="gaugeFill" class="gauge-fill" style="width:0%"></div></div>
-        <div class="gauge-labels"><span>0%</span><span>참고 5~10%</span><span>15%</span><span>20%+</span></div>
-      </div>
-      <div class="axes" id="axesBox"></div>
     </section>
 
     <section class="card">
@@ -1076,10 +1206,21 @@
       const pts = arr.reduce(function (s, x) { return s + (x.level === 'ok' ? 1 : x.level === 'info' ? 0.78 : x.level === 'warn' ? 0.55 : 0.15); }, 0);
       return Math.round((pts / arr.length) * 100);
     };
+    const scoreOfKeys = function (keys) {
+      const arr = items.filter(function (x) { return keys.indexOf(x.key) >= 0 && x.level !== 'idle'; });
+      if (!arr.length) return null;
+      const pts = arr.reduce(function (s, x) { return s + (x.level === 'ok' ? 1 : x.level === 'info' ? 0.78 : x.level === 'warn' ? 0.55 : 0.15); }, 0);
+      return Math.round((pts / arr.length) * 100);
+    };
 
     const cancerScore = scoreOf('암');
     const bhScore = scoreOf('뇌·심장');
+    const brainScore = scoreOfKeys(['brainScope', 'brainAmt', 'bhTreat']);
+    const heartScore = scoreOfKeys(['heartScope', 'heartAmt', 'bhTreat']);
     const lifeScore = scoreOf('수술·간병·생활');
+
+    const overallParts = [costScore, cancerScore, brainScore, heartScore, lifeScore].filter(function (v) { return v !== null; });
+    const overallScore = overallParts.length ? Math.round(overallParts.reduce(function (s, v) { return s + v; }, 0) / overallParts.length) : null;
 
     const answeredItems = items.filter(function (x) { return x.level !== 'idle'; });
     const needItems = answeredItems.filter(function (x) { return x.level === 'bad'; });
@@ -1107,7 +1248,7 @@
 
     let overall;
     if (ratio === null && answeredItems.length === 0) {
-      overall = '아직 입력된 항목이 없습니다. 위에서 소득·보험료와 보장 항목을 입력하면 3단계 우선순위와 4축 점수가 자동으로 정리됩니다.';
+      overall = '아직 입력된 항목이 없습니다. 위에서 소득·보험료와 보장 항목을 입력하면 참고 점수와 영역별 점수, 3단계 우선순위가 자동으로 정리됩니다.';
     } else {
       const baseTxt = [ageTxt || '연령 미입력', stageTxt || '가구 미입력', hasIncome ? ('월 ' + state.income + '만 원') : '소득 미입력'].join(' · ');
       const ratioTxt = ratio === null ? '보험료 비중은 소득·보험료를 입력하면 계산됩니다' : ('보험료 비중은 ' + ratio.toFixed(1) + '%(' + status + ')입니다');
@@ -1123,7 +1264,7 @@
 
     return {
       ageTxt: ageTxt, stageTxt: stageTxt, ratio: ratio, status: status, statusDesc: statusDesc,
-      costScore: costScore, cancerScore: cancerScore, bhScore: bhScore, lifeScore: lifeScore,
+      costScore: costScore, cancerScore: cancerScore, bhScore: bhScore, brainScore: brainScore, heartScore: heartScore, lifeScore: lifeScore, overallScore: overallScore,
       items: items, answeredItems: answeredItems, needItems: needItems, warnItems: warnItems,
       okItems: okItems, idleItems: idleItems, checkList: checkList, optionalList: optionalList, keepList: keepList,
       costTier: costTier, overall: overall, guides: guides, structure: structureRows(),
@@ -1132,6 +1273,22 @@
   }
 
   function scoreTxt(s) { return s === null ? '입력 전' : s + '점'; }
+
+  function bandFor(score) {
+    if (score === null || score === undefined) {
+      return { cls: 'neutral', pill: '입력하면 바로 계산', title: '조건을 입력해 주세요', desc: '소득·보험료와 보장 항목을 입력하면 참고 점수를 계산해 드려요.' };
+    }
+    if (score >= 75) return { cls: 'green', pill: '기존 보험 유지 우선', title: '전반적으로 안정적인 구성', desc: '일부 보장 범위와 치료비 지급 조건을 확인해 보세요.' };
+    if (score >= 55) return { cls: 'green', pill: '기존 보험 유지 우선', title: '일부 항목 점검 참고', desc: '일부 보장 범위와 치료비 지급 조건을 확인해 보세요.' };
+    return { cls: 'amber', pill: '기존 보험 유지 후 주요 항목 점검', title: '주요 보장 점검 참고', desc: '기본 보장부터 차례로 증권과 함께 확인해 보세요.' };
+  }
+
+  function statusTone(status) {
+    if (status === '여유 구간' || status === '안정 구간') return 'good';
+    if (status === '부담 다소 높음') return 'warn';
+    if (status === '비중 높음(점검 참고)') return 'bad';
+    return 'idle';
+  }
 
   function buildSummary(ev) {
     const modeTxt = state.mode === 'detail' ? '상세진단' : '간편진단';
@@ -1143,7 +1300,8 @@
       '[보험 자가진단기 보장분석 요약]',
       '- 구분: ' + modeTxt + ' · ' + srcTxt,
       '- 기본: ' + base + ' · 월 보험료 ' + prem + ' (' + ratioTxt + ')',
-      '- 영역 점수: 비용 ' + scoreTxt(ev.costScore) + ' / 암 ' + scoreTxt(ev.cancerScore) + ' / 뇌·심장 ' + scoreTxt(ev.bhScore) + ' / 수술·간병·생활 ' + scoreTxt(ev.lifeScore),
+      '- 참고 점수: ' + (ev.overallScore === null ? '입력 전' : (ev.overallScore + '점 · ' + bandFor(ev.overallScore).title)),
+      '- 영역 점수: 암 ' + scoreTxt(ev.cancerScore) + ' / 뇌혈관 ' + scoreTxt(ev.brainScore) + ' / 심장질환 ' + scoreTxt(ev.heartScore) + ' / 수술·간병·생활 ' + scoreTxt(ev.lifeScore) + ' / 비용 적정성 ' + scoreTxt(ev.costScore),
       '- 결과: 우선 확인 ' + ev.checkList.length + '건 · 여유 예산에 따라 검토 ' + ev.optionalList.length + '건 · 유지 우선 검토 ' + ev.keepList.length + '건'
     ];
     const addTier = function (label, list) {
@@ -1196,197 +1354,326 @@
   }
 
   // Returns total canvas height. Draws everything when ctx has enough height (drawing is clipped otherwise; measuring still works).
+  function drawSpaced(ctx, text, x, y, gap) {
+    let cx = x;
+    const chars = Array.from(String(text));
+    for (let i = 0; i < chars.length; i++) {
+      ctx.fillText(chars[i], cx, y);
+      cx += ctx.measureText(chars[i]).width + gap;
+    }
+    return cx - gap - x;
+  }
+
+  function drawShieldCheck(ctx, cx, cy, size, color) {
+    const s = size / 24;
+    ctx.save();
+    ctx.translate(cx - size / 2, cy - size / 2);
+    ctx.scale(s, s);
+    ctx.strokeStyle = color; ctx.lineWidth = 1.9; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(12, 3); ctx.lineTo(5, 6); ctx.lineTo(5, 11.4);
+    ctx.bezierCurveTo(5, 15.8, 7.9, 19.1, 12, 21);
+    ctx.bezierCurveTo(16.1, 19.1, 19, 15.8, 19, 11.4);
+    ctx.lineTo(19, 6); ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(9, 12); ctx.lineTo(11, 14); ctx.lineTo(15, 10); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawPill(ctx, text, x, y, font, bg, fg, align) {
+    ctx.font = font;
+    const tw = ctx.measureText(text).width;
+    const h = 42, pad = 18, w = tw + pad * 2;
+    const px = align === 'right' ? x - w : x;
+    roundRect(ctx, px, y, w, h, 21);
+    ctx.fillStyle = bg; ctx.fill();
+    ctx.fillStyle = fg; ctx.textAlign = 'center';
+    ctx.fillText(text, px + w / 2, y + h / 2 + 7);
+    ctx.textAlign = 'left';
+    return w;
+  }
+
+  function drawCardBox(ctx, x, y, w, h, stroke) {
+    roundRect(ctx, x, y, w, h, 28);
+    ctx.fillStyle = '#FFFFFF'; ctx.fill();
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.5; ctx.stroke(); }
+  }
+
+  // Returns total canvas height. Draws everything when ctx has enough height (drawing is clipped otherwise; measuring still works).
   function drawResultImage(ctx) {
     const W = 900, M = 40, CW = W - M * 2;
     const FONT = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif';
     const ev = evaluate();
     const isExample = state.dataSource === 'example';
-    const pad = 42, innerX = M + pad, innerW = CW - pad * 2;
+    const anyInput = hasAnyInput();
+    const band = bandFor(ev.overallScore);
+    const PAD = 38, innerX = M + PAD, innerW = CW - PAD * 2;
+    const BORDER = '#E7ECF2', INK = '#111827', QUIET = '#5B6B7F', FAINT = '#8A97A8', TRACK = '#E8ECF0', ACCENT = '#2D8A7B';
 
-    const tierBlocks = [
-      { label: '우선 확인', fg: '#B42318', bg: '#FDE7E4', list: ev.checkList },
-      { label: '여유 예산에 따라 검토', fg: '#B45309', bg: '#FFE8D2', list: ev.optionalList },
-      { label: '유지 우선 검토', fg: '#15803D', bg: '#DCFCE7', list: ev.keepList }
+    ctx.fillStyle = '#F4F6F9';
+    ctx.fillRect(0, 0, W, 20000);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+
+    // ---------- 1. Deep navy header banner ----------
+    const heroTop = 40, heroH = 248;
+    const hg = ctx.createLinearGradient(M, heroTop, M + CW, heroTop + heroH);
+    hg.addColorStop(0, '#1C3350'); hg.addColorStop(0.5, '#13273F'); hg.addColorStop(1, '#0D1B2E');
+    roundRect(ctx, M, heroTop, CW, heroH, 30);
+    ctx.fillStyle = hg; ctx.fill();
+
+    ctx.fillStyle = '#94A8BF'; ctx.font = '600 20px ' + FONT;
+    drawSpaced(ctx, 'INSURANCE CHECK', M + 38, heroTop + 60, 3.5);
+
+    const srcChip = isExample ? '(예시 결과)' : '(직접 입력 결과)';
+    ctx.font = '700 19px ' + FONT;
+    const chipTw = ctx.measureText(srcChip).width;
+    const chipW = chipTw + 34, chipH = 36;
+    roundRect(ctx, M + CW - 38 - chipW, heroTop + 34, chipW, chipH, 18);
+    ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fill();
+    ctx.fillStyle = '#D6E2F0'; ctx.textAlign = 'center';
+    ctx.fillText(srcChip, M + CW - 38 - chipW / 2, heroTop + 34 + 25);
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = '#FFFFFF'; ctx.font = '800 40px ' + FONT;
+    ctx.fillText('나의 보험 보장 점검 결과', M + 38, heroTop + 130);
+
+    ctx.fillStyle = '#94A8BF'; ctx.font = '500 20px ' + FONT;
+    ctx.fillText(isExample ? '예시 데이터 미리보기 중 · 가상 고객 기준' : (anyInput ? '직접 입력 중 · 내 조건 기준' : '직접 입력 중 · 입력한 항목이 아직 없어요'), M + 38, heroTop + 168);
+
+    ctx.fillStyle = 'rgba(148,168,191,0.3)'; ctx.fillRect(M + 38, heroTop + 188, CW - 76, 1);
+
+    ctx.fillStyle = '#EEF3F8'; ctx.font = '700 26px ' + FONT;
+    ctx.fillText('천진원 보험설계사', M + 38, heroTop + 228);
+    drawShieldCheck(ctx, M + CW - 38 - 14, heroTop + 218, 28, '#5EEAD4');
+
+    // ---------- 2. Score card (donut + category bars) ----------
+    const cardTop = heroTop + heroH + 22;
+    const caption = isExample ? '보장분석 결과 예시' : '보장분석 결과';
+    const donutCx = innerX + 70, donutR = 58, donutLw = 13;
+    const summaryX = innerX + 162, summaryW = innerW - 162;
+
+    ctx.font = '800 30px ' + FONT;
+    const stLines = wrapText(ctx, band.title, summaryW);
+    ctx.font = '500 20px ' + FONT;
+    const sdLines = wrapText(ctx, band.desc, summaryW);
+    const pillFont = '800 19px ' + FONT;
+    const summaryH = stLines.length * 40 + sdLines.length * 30 + 56;
+    const blockH = Math.max(150, summaryH);
+    const bars = [
+      { label: '암 보장', score: ev.cancerScore, color: '#2D8A7B' },
+      { label: '뇌혈관 보장', score: ev.brainScore, color: '#4E73A8' },
+      { label: '심장질환 보장', score: ev.heartScore, color: '#C29542' },
+      { label: '수술·간병·생활', score: ev.lifeScore, color: '#5F6F84' },
+      { label: '비용 적정성', score: ev.costScore, color: '#64748B' }
     ];
+    const barsH = bars.length * 48 + (bars.length - 1) * 22;
+    const scoreCardH = PAD + 38 + blockH + 47 + barsH + PAD;
+    const scoreBottom = cardTop + scoreCardH;
+    drawCardBox(ctx, M, cardTop, CW, scoreCardH, BORDER);
 
-    // ---- Pass 1: measure summary card ----
+    let y = cardTop + PAD;
+    ctx.fillStyle = QUIET; ctx.font = '600 21px ' + FONT;
+    ctx.fillText(caption, innerX, y + 20);
+    y += 20 + 18;
+
+    // donut
+    const cy = y + blockH / 2;
+    ctx.beginPath(); ctx.arc(donutCx, cy, donutR, 0, Math.PI * 2);
+    ctx.strokeStyle = TRACK; ctx.lineWidth = donutLw; ctx.lineCap = 'butt'; ctx.stroke();
+    if (ev.overallScore !== null && ev.overallScore > 0) {
+      ctx.beginPath();
+      ctx.arc(donutCx, cy, donutR, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (Math.min(100, ev.overallScore) / 100));
+      ctx.strokeStyle = ACCENT; ctx.lineWidth = donutLw; ctx.lineCap = 'round'; ctx.stroke();
+      ctx.lineCap = 'butt';
+    }
+    ctx.textAlign = 'center';
+    ctx.fillStyle = ev.overallScore === null ? FAINT : INK;
+    ctx.font = '800 42px ' + FONT;
+    ctx.fillText(ev.overallScore === null ? '–' : String(ev.overallScore), donutCx, cy + 4);
+    ctx.fillStyle = QUIET; ctx.font = '600 18px ' + FONT;
+    ctx.fillText(ev.overallScore === null ? '입력 전' : '참고 점수', donutCx, cy + 36);
+    ctx.textAlign = 'left';
+
+    // summary block
+    let sy = y + (blockH - summaryH) / 2;
+    ctx.fillStyle = INK; ctx.font = '800 30px ' + FONT;
+    stLines.forEach(function (ln, i) { ctx.fillText(ln, summaryX, sy + 28 + i * 40); });
+    sy += stLines.length * 40 + 2;
+    ctx.fillStyle = QUIET; ctx.font = '500 20px ' + FONT;
+    sdLines.forEach(function (ln, i) { ctx.fillText(ln, summaryX, sy + 22 + i * 30); });
+    sy += sdLines.length * 30 + 12;
+    const pillBg = band.cls === 'green' ? '#E3F5E9' : band.cls === 'amber' ? '#FDF1DF' : '#EEF2F7';
+    const pillFg = band.cls === 'green' ? '#15803D' : band.cls === 'amber' ? '#B45309' : QUIET;
+    drawPill(ctx, band.pill, summaryX, sy, pillFont, pillBg, pillFg, 'left');
+
+    y += blockH + 26;
+    ctx.fillStyle = BORDER; ctx.fillRect(innerX, y, innerW, 1);
+    y += 1 + 20;
+
+    // category bars
+    bars.forEach(function (b, i) {
+      ctx.font = '700 22px ' + FONT; ctx.fillStyle = INK; ctx.textAlign = 'left';
+      ctx.fillText(b.label, innerX, y + 22);
+      ctx.textAlign = 'right';
+      if (b.score === null) { ctx.fillStyle = FAINT; ctx.font = '600 21px ' + FONT; ctx.fillText('입력 전', innerX + innerW, y + 22); }
+      else { ctx.fillStyle = INK; ctx.font = '700 22px ' + FONT; ctx.fillText(b.score + '점', innerX + innerW, y + 22); }
+      ctx.textAlign = 'left';
+      const barY = y + 34;
+      roundRect(ctx, innerX, barY, innerW, 14, 7); ctx.fillStyle = TRACK; ctx.fill();
+      if (b.score !== null && b.score > 0) {
+        roundRect(ctx, innerX, barY, Math.max(14, innerW * Math.min(100, b.score) / 100), 14, 7);
+        ctx.fillStyle = b.color; ctx.fill();
+      }
+      y += 48 + (i < bars.length - 1 ? 22 : 0);
+    });
+
+    // ---------- 3. Monthly premium ratio card ----------
+    const ratioTop = scoreBottom + 22;
+    const tone = statusTone(ev.status);
+    const toneBg = tone === 'good' ? '#E3F5E9' : tone === 'warn' ? '#FDF1DF' : tone === 'bad' ? '#FCE9E7' : '#EEF2F7';
+    const toneFg = tone === 'good' ? '#15803D' : tone === 'warn' ? '#B45309' : tone === 'bad' ? '#B42318' : QUIET;
+    const gaugeColor = tone === 'good' ? '#2D8A7B' : tone === 'warn' ? '#C29542' : tone === 'bad' ? '#B42318' : FAINT;
+    ctx.font = '500 20px ' + FONT;
+    const rcLines = wrapText(ctx, ev.statusDesc, innerW);
+    const hasPrem = state.premium !== null && state.premium !== undefined;
+    const premiumTxt = hasPrem ? (Math.round(state.premium * 10000).toLocaleString('ko-KR') + '원') : '입력 전';
+    const ratioCardH = PAD + 56 + 20 + 16 + 42 + 18 + rcLines.length * 30 + 14 + 14 + 10 + 17 + PAD;
+    const ratioBottom = ratioTop + ratioCardH;
+    drawCardBox(ctx, M, ratioTop, CW, ratioCardH, BORDER);
+
+    let ry = ratioTop + PAD;
+    ctx.fillStyle = INK; ctx.font = '700 24px ' + FONT;
+    ctx.fillText('월 보험료 비중', innerX, ry + 26);
+    drawPill(ctx, ev.status, innerX + innerW, ry - 4, '800 19px ' + FONT, toneBg, toneFg, 'right');
+    ry += 26 + 30;
+    ctx.fillStyle = QUIET; ctx.font = '600 19px ' + FONT;
+    ctx.fillText('월 납입 보험료', innerX, ry + 20);
+    ctx.fillText('소득 대비 보험료', innerX + innerW / 2, ry + 20);
+    ctx.font = '800 42px ' + FONT;
+    ctx.fillStyle = hasPrem ? INK : FAINT;
+    ctx.fillText(premiumTxt, innerX, ry + 20 + 16 + 42);
+    ctx.fillStyle = ev.ratio !== null ? INK : FAINT;
+    ctx.fillText(ev.ratio !== null ? (ev.ratio.toFixed(1) + '%') : '입력 전', innerX + innerW / 2, ry + 20 + 16 + 42);
+    ry += 20 + 16 + 42 + 18;
+    ctx.fillStyle = QUIET; ctx.font = '500 20px ' + FONT;
+    rcLines.forEach(function (ln, i) { ctx.fillText(ln, innerX, ry + i * 30); });
+    ry += rcLines.length * 30 + 14;
+    roundRect(ctx, innerX, ry, innerW, 14, 7); ctx.fillStyle = TRACK; ctx.fill();
+    if (ev.ratio !== null) {
+      const gw = Math.max(14, innerW * Math.min(100, Math.max(0, ev.ratio / 20 * 100)) / 100);
+      roundRect(ctx, innerX, ry, gw, 14, 7); ctx.fillStyle = gaugeColor; ctx.fill();
+    }
+    ry += 14 + 10;
+    ctx.font = '500 17px ' + FONT; ctx.fillStyle = FAINT;
+    ctx.textAlign = 'left'; ctx.fillText('0%', innerX, ry + 17);
+    ctx.textAlign = 'center'; ctx.fillText('참고 5~10%', innerX + innerW * 0.375, ry + 17);
+    ctx.fillText('15%', innerX + innerW * 0.75, ry + 17);
+    ctx.textAlign = 'right'; ctx.fillText('20%+', innerX + innerW, ry + 17);
+    ctx.textAlign = 'left';
+
+    // ---------- 4. 3-tier priority summary card ----------
+    const tierTop = ratioBottom + 22;
+    const tierBlocks = [
+      { label: '우선 확인', fg: '#B42318', bg: '#FCE9E7', list: ev.checkList },
+      { label: '여유 예산에 따라 검토', fg: '#B45309', bg: '#FDF1DF', list: ev.optionalList },
+      { label: '유지 우선 검토', fg: '#15803D', bg: '#E3F5E9', list: ev.keepList }
+    ];
     ctx.font = '600 23px ' + FONT;
     const tierWrapped = tierBlocks.map(function (b) {
       return {
-        label: b.label, fg: b.fg, bg: b.bg, lines: b.list.map(function (it) { return wrapText(ctx, it.short, innerW - 30); })
+        label: b.label, fg: b.fg, bg: b.bg,
+        lines: b.list.map(function (it) { return wrapText(ctx, it.short, innerW - 30); })
       };
     });
     ctx.font = '500 20px ' + FONT;
     const footLines = wrapText(ctx, '보험료 인상보다 현재 가입한 보험의 보장 범위와 중복 여부를 먼저 확인하세요.', innerW);
 
-    let h = 38;            // card top padding
-    h += 34;               // source label
-    h += 46;               // title
-    h += 18;               // gap
-    h += 26 + 58;          // stats (label + value)
-    h += 24 + 1 + 20;      // divider block
+    let th = 38;
+    th += 28 + 6;
+    th += 46 + 18;
+    th += 24 + 1 + 20;
     tierWrapped.forEach(function (b, i) {
-      h += 42 + 16;        // badge + gap
-      if (!b.lines.length) h += 34;
+      th += 42 + 16;
+      if (!b.lines.length) th += 34;
       else {
-        b.lines.forEach(function (ls) { h += ls.length * 33 + 9; });
-        h -= 9;
+        b.lines.forEach(function (ls) { th += ls.length * 33 + 9; });
+        th -= 9;
       }
-      if (i < tierWrapped.length - 1) h += 22 + 1 + 22;
+      if (i < tierWrapped.length - 1) th += 22 + 1 + 22;
     });
-    h += 22 + 1 + 16;      // footnote divider + gap
-    h += footLines.length * 30;
-    h += 38;               // bottom padding
-    const cardH = h;
+    th += 22 + 1 + 16;
+    th += footLines.length * 30;
+    th += 38;
+    const tierBottom = tierTop + th;
+    drawCardBox(ctx, M, tierTop, CW, th, BORDER);
 
-    const topY = 96;
-    const cardBottom = topY + cardH;
+    let ty = tierTop + 38;
+    ctx.fillStyle = QUIET; ctx.font = '600 20px ' + FONT;
+    ctx.fillText(isExample ? '예시 데이터 미리보기 중 · 가상 고객 기준' : (anyInput ? '직접 입력 중 · 내 조건 기준' : '직접 입력 중 · 입력한 항목이 아직 없어요'), innerX, ty + 18);
+    ty += 28 + 6;
+    ctx.fillStyle = INK; ctx.font = '800 34px ' + FONT;
+    ctx.fillText('나의 보험 보장 점검 결과', innerX, ty + 34);
+    ty += 46 + 18;
 
-    // ---- Draw ----
-    ctx.fillStyle = '#F6F7F9'; ctx.fillRect(0, 0, W, cardBottom + 2000);
+    ty += 24;
+    ctx.fillStyle = BORDER; ctx.fillRect(innerX, ty, innerW, 1);
+    ty += 1 + 20;
 
-    // top label
-    ctx.textAlign = 'left';
-    ctx.font = '600 22px ' + FONT; ctx.fillStyle = '#5F656E';
-    ctx.fillText('보험 자가진단기 · 자가진단 참고 결과', M + 4, 62);
-    ctx.textAlign = 'right';
-    ctx.font = '700 20px ' + FONT; ctx.fillStyle = isExample ? '#1D4ED8' : '#15803D';
-    ctx.fillText(isExample ? '(예시 결과)' : '(직접 입력 결과)', W - M - 4, 62);
-    ctx.textAlign = 'left';
-
-    // summary card
-    roundRect(ctx, M, topY, CW, cardH, 32);
-    ctx.fillStyle = '#FFFFFF'; ctx.fill();
-
-    let y = topY + 38;
-    ctx.fillStyle = '#5F656E'; ctx.font = '600 20px ' + FONT;
-    ctx.fillText(isExample ? '예시 데이터 미리보기 중 · 가상 고객 기준' : '직접 입력 중 · 내 조건 기준', innerX, y + 18);
-    y += 28 + 6;
-    ctx.fillStyle = '#111214'; ctx.font = '800 34px ' + FONT;
-    ctx.fillText('나의 보험 보장 점검 결과', innerX, y + 34);
-    y += 46 + 18;
-
-    // stats
-    const colW = innerW / 2;
-    ctx.fillStyle = '#5F656E'; ctx.font = '600 20px ' + FONT;
-    ctx.fillText('월 납입 보험료', innerX, y + 20);
-    ctx.fillText('소득 대비 보험료', innerX + colW, y + 20);
-    const hasPrem = state.premium !== null && state.premium !== undefined;
-    const premiumTxt = hasPrem ? (Math.round(state.premium * 10000).toLocaleString('ko-KR') + '원') : '입력 전';
-    const ratioTxt = ev.ratio !== null ? (ev.ratio.toFixed(1) + '%') : '입력 전';
-    ctx.font = '800 48px ' + FONT;
-    ctx.fillStyle = hasPrem ? '#111214' : '#8D939C';
-    ctx.fillText(premiumTxt, innerX, y + 20 + 28 + 44);
-    ctx.fillStyle = ev.ratio !== null ? '#111214' : '#8D939C';
-    ctx.fillText(ratioTxt, innerX + colW, y + 20 + 28 + 44);
-    y += 26 + 58;
-
-    // divider
-    y += 24;
-    ctx.fillStyle = '#E5E7EB'; ctx.fillRect(innerX, y, innerW, 1);
-    y += 1 + 20;
-
-    // tier groups
     tierWrapped.forEach(function (b, i) {
       ctx.font = '800 20px ' + FONT;
       const tw = ctx.measureText(b.label).width;
       const pw = tw + 36, ph = 42;
-      roundRect(ctx, innerX, y, pw, ph, 21);
+      roundRect(ctx, innerX, ty, pw, ph, 21);
       ctx.fillStyle = b.bg; ctx.fill();
       ctx.fillStyle = b.fg; ctx.textAlign = 'center';
-      ctx.fillText(b.label, innerX + pw / 2, y + 28);
+      ctx.fillText(b.label, innerX + pw / 2, ty + 28);
       ctx.textAlign = 'left';
-      y += ph + 16;
+      ty += ph + 16;
 
       if (!b.lines.length) {
-        ctx.fillStyle = '#8D939C'; ctx.font = '500 21px ' + FONT;
-        ctx.fillText('해당 항목 없음', innerX + 8, y + 22);
-        y += 34;
+        ctx.fillStyle = FAINT; ctx.font = '500 21px ' + FONT;
+        ctx.fillText('해당 항목 없음', innerX + 8, ty + 22);
+        ty += 34;
       } else {
         b.lines.forEach(function (ls) {
-          ctx.fillStyle = '#111214';
-          ctx.beginPath(); ctx.arc(innerX + 5, y + 12, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = INK;
+          ctx.beginPath(); ctx.arc(innerX + 5, ty + 12, 4.5, 0, Math.PI * 2); ctx.fill();
           ctx.font = '600 23px ' + FONT;
-          ls.forEach(function (ln, li) { ctx.fillText(ln, innerX + 22, y + 22 + li * 33); });
-          y += ls.length * 33 + 9;
+          ls.forEach(function (ln, li) { ctx.fillText(ln, innerX + 22, ty + 22 + li * 33); });
+          ty += ls.length * 33 + 9;
         });
-        y -= 9;
+        ty -= 9;
       }
       if (i < tierWrapped.length - 1) {
-        y += 22;
-        ctx.fillStyle = '#ECEEF1'; ctx.fillRect(innerX, y, innerW, 1);
-        y += 1 + 22;
+        ty += 22;
+        ctx.fillStyle = BORDER; ctx.fillRect(innerX, ty, innerW, 1);
+        ty += 1 + 22;
       }
     });
 
-    // footnote
-    y += 22;
-    ctx.fillStyle = '#E5E7EB'; ctx.fillRect(innerX, y, innerW, 1);
-    y += 1 + 16;
-    ctx.fillStyle = '#5F656E'; ctx.font = '500 20px ' + FONT;
-    footLines.forEach(function (ln, i) { ctx.fillText(ln, innerX, y + 21 + i * 30); });
-    y += footLines.length * 30;
+    ty += 22;
+    ctx.fillStyle = BORDER; ctx.fillRect(innerX, ty, innerW, 1);
+    ty += 1 + 16;
+    ctx.fillStyle = QUIET; ctx.font = '500 20px ' + FONT;
+    footLines.forEach(function (ln, i) { ctx.fillText(ln, innerX, ty + 21 + i * 30); });
 
-    // ---- Score card (dark) ----
-    const scoreTop = cardBottom + 22;
-    const scoreH = 258;
-    const sg = ctx.createLinearGradient(M, scoreTop, W - M, scoreTop + scoreH);
-    sg.addColorStop(0, '#1E2547'); sg.addColorStop(1, '#1A4B5C');
-    roundRect(ctx, M, scoreTop, CW, scoreH, 32);
-    ctx.fillStyle = sg; ctx.fill();
+    // ---------- 5. Branding card ----------
+    const brandTop = tierBottom + 22;
+    const brandH = 186;
+    drawCardBox(ctx, M, brandTop, CW, brandH, BORDER);
+    ctx.fillStyle = '#0F1F33'; ctx.beginPath(); ctx.arc(M + 72, brandTop + 66, 34, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.font = '800 30px ' + FONT; ctx.textAlign = 'center';
+    ctx.fillText('천', M + 72, brandTop + 77); ctx.textAlign = 'left';
+    ctx.fillStyle = INK; ctx.font = '800 28px ' + FONT;
+    ctx.fillText('천진원 보험설계사', M + 124, brandTop + 58);
+    ctx.fillStyle = QUIET; ctx.font = '500 20px ' + FONT;
+    ctx.fillText('기존 보험의 장점은 유지하고 부족한 보장만 점검해 드립니다.', M + 124, brandTop + 94);
+    ctx.fillStyle = QUIET; ctx.font = '500 19px ' + FONT;
+    ctx.fillText('무료 보장분석 문의: 카카오톡 오픈채팅 open.kakao.com/o/si7TMxVi', M + 44, brandTop + 150);
 
-    let sy = scoreTop + 34;
-    ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.font = '600 21px ' + FONT;
-    ctx.fillText('소득 대비 보험료 비중', M + 44, sy + 21);
-    ctx.font = '700 19px ' + FONT;
-    const stw = Math.max(96, ctx.measureText(ev.status).width + 36);
-    roundRect(ctx, M + CW - 44 - stw, sy - 2, stw, 36, 18);
-    ctx.fillStyle = 'rgba(255,255,255,0.2)'; ctx.fill();
-    ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center';
-    ctx.fillText(ev.status, M + CW - 44 - stw / 2, sy + 22);
-    ctx.textAlign = 'left';
-    sy += 26 + 10;
-    ctx.fillStyle = '#FFFFFF'; ctx.font = '800 58px ' + FONT;
-    ctx.fillText(ev.ratio !== null ? (ev.ratio.toFixed(1) + '%') : '입력 전', M + 44, sy + 52);
-    sy += 58 + 16;
-
-    const axes = [['비용 적정성', ev.costScore], ['암 보장', ev.cancerScore], ['뇌·심장 보장', ev.bhScore], ['수술·간병·생활', ev.lifeScore]];
-    const axisColW = (CW - 88) / 2;
-    axes.forEach(function (a, i) {
-      const bx = M + 44 + (i % 2) * axisColW;
-      const by = sy + Math.floor(i / 2) * 44;
-      ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.font = '600 20px ' + FONT;
-      const label = a[0] + ' ' + (a[1] === null ? '입력 전' : (a[1] + '점'));
-      ctx.fillText(label, bx, by + 20);
-      if (a[1] !== null) {
-        const lw = ctx.measureText(label).width;
-        const barX = bx + lw + 14;
-        const barW = Math.max(30, bx + axisColW - 24 - barX);
-        roundRect(ctx, barX, by + 8, barW, 12, 6);
-        ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.fill();
-        roundRect(ctx, barX, by + 8, Math.max(8, barW * a[1] / 100), 12, 6);
-        ctx.fillStyle = '#FFFFFF'; ctx.fill();
-      }
-    });
-
-    // ---- Branding card ----
-    const brandTop = scoreTop + scoreH + 22;
-    const brandH = 178;
-    roundRect(ctx, M, brandTop, CW, brandH, 28);
-    ctx.fillStyle = '#FFFFFF'; ctx.fill();
-    ctx.fillStyle = '#111214'; ctx.beginPath(); ctx.arc(M + 68, brandTop + 62, 32, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#FFFFFF'; ctx.font = '800 28px ' + FONT; ctx.textAlign = 'center';
-    ctx.fillText('천', M + 68, brandTop + 72); ctx.textAlign = 'left';
-    ctx.fillStyle = '#111214'; ctx.font = '800 28px ' + FONT;
-    ctx.fillText('천진원 보험설계사', M + 118, brandTop + 56);
-    ctx.fillStyle = '#5F656E'; ctx.font = '500 20px ' + FONT;
-    ctx.fillText('기존 보험의 장점은 유지하고 부족한 보장만 점검해 드립니다.', M + 118, brandTop + 90);
-    ctx.fillStyle = '#5F656E'; ctx.font = '500 19px ' + FONT;
-    ctx.fillText('무료 보장분석 문의: 카카오톡 오픈채팅 open.kakao.com/o/si7TMxVi', M + 44, brandTop + 144);
-
-    // ---- Footer notices ----
+    // ---------- 6. Footer notices ----------
     const footTop = brandTop + brandH + 26;
-    ctx.fillStyle = '#8D939C'; ctx.font = '500 17px ' + FONT; ctx.textAlign = 'center';
+    ctx.fillStyle = FAINT; ctx.font = '500 17px ' + FONT; ctx.textAlign = 'center';
     ctx.fillText('표시된 금액 기준은 공인된 적정 가입금액이 아닌, 일반적인 자가진단용 참고 기준입니다.', W / 2, footTop + 14);
     ctx.fillText(isExample ? '(예시 결과) 가상 고객 예시 입력값으로 계산된 참고용 분석입니다.' : '직접 입력하신 조건 기준의 참고용 분석입니다.', W / 2, footTop + 42);
     ctx.fillText('개인정보 미수집 참고용 분석 · 실제 보장은 증권 및 약관 기준 확인', W / 2, footTop + 70);
@@ -1522,21 +1809,41 @@
     renderTierList('tierOptional', ev.optionalList);
     renderTierList('tierKeep', ev.keepList);
 
-    // hero
-    document.getElementById('ratioBadge').textContent = ev.status;
-    document.getElementById('ratioValue').innerHTML = ev.ratio === null
-      ? '<span class="hero-empty">입력 전</span>'
-      : (ev.ratio.toFixed(1) + '<span class="unit">%</span>');
-    document.getElementById('ratioComment').textContent = ev.statusDesc;
-    document.getElementById('gaugeFill').style.width = ev.ratio === null ? '0%' : Math.min(100, Math.max(0, (ev.ratio / 20) * 100)).toFixed(1) + '%';
-
-    const axes = [
-      { l: '비용 적정성', v: ev.costScore }, { l: '암 보장', v: ev.cancerScore },
-      { l: '뇌·심장 보장', v: ev.bhScore }, { l: '수술·간병·생활', v: ev.lifeScore }
+    // score card (donut + category bars)
+    const CIRC = 364.42;
+    document.getElementById('scoreCaption').textContent = isExample ? '보장분석 결과 예시' : '보장분석 결과';
+    const band = bandFor(ev.overallScore);
+    document.getElementById('scoreNum').textContent = ev.overallScore === null ? '–' : String(ev.overallScore);
+    document.getElementById('scoreNumLabel').textContent = ev.overallScore === null ? '입력 전' : '참고 점수';
+    document.getElementById('scoreTitle').textContent = band.title;
+    document.getElementById('scoreDesc').textContent = band.desc;
+    const pillEl = document.getElementById('scorePill');
+    pillEl.textContent = band.pill;
+    pillEl.className = 'score-pill ' + band.cls;
+    document.getElementById('scoreRing').style.strokeDashoffset = String(ev.overallScore === null ? CIRC : CIRC * (1 - Math.min(100, Math.max(0, ev.overallScore)) / 100));
+    const barDefs = [
+      { scoreId: 'barCancerScore', fillId: 'barCancerFill', v: ev.cancerScore },
+      { scoreId: 'barBrainScore', fillId: 'barBrainFill', v: ev.brainScore },
+      { scoreId: 'barHeartScore', fillId: 'barHeartFill', v: ev.heartScore },
+      { scoreId: 'barLifeScore', fillId: 'barLifeFill', v: ev.lifeScore },
+      { scoreId: 'barCostScore', fillId: 'barCostFill', v: ev.costScore }
     ];
-    document.getElementById('axesBox').innerHTML = axes.map(function (a) {
-      return '<div class="axis-row"><div class="axis-top"><span>' + a.l + '</span><strong>' + (a.v === null ? '입력 전' : a.v + '점') + '</strong></div><div class="axis-track"><div class="axis-fill" style="width:' + (a.v === null ? 0 : a.v) + '%"></div></div></div>';
-    }).join('');
+    barDefs.forEach(function (b) {
+      const sEl = document.getElementById(b.scoreId);
+      sEl.textContent = b.v === null ? '입력 전' : (b.v + '점');
+      sEl.className = 'bar-score' + (b.v === null ? ' empty' : '');
+      document.getElementById(b.fillId).style.width = (b.v === null ? 0 : b.v) + '%';
+    });
+
+    // monthly premium ratio card
+    const tone = statusTone(ev.status);
+    const badge = document.getElementById('ratioBadge');
+    badge.textContent = ev.status;
+    badge.className = 'status-pill ' + tone;
+    document.getElementById('ratioComment').textContent = ev.statusDesc;
+    const gf = document.getElementById('gaugeFill');
+    gf.style.width = ev.ratio === null ? '0%' : Math.min(100, Math.max(0, (ev.ratio / 20) * 100)).toFixed(1) + '%';
+    gf.className = 'gauge-fill tone-' + tone;
 
     document.getElementById('kpiCheck').textContent = String(ev.checkList.length);
     document.getElementById('kpiOpt').textContent = String(ev.optionalList.length);
