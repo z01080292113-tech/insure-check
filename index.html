@@ -1659,8 +1659,8 @@
     const hPadTop = 36, hPadBot = 30, topRowH = 44, titleH = 58, scoreH = 88, capH = 32;
     const relGap = 20, relBoxPad = 18, relHeadH = 28, relBarGap = 14, relBarH = 10, relDetailH = 30, relWarnH = relWarnTxt ? 28 : 0;
     const relBoxH = relBoxPad + relHeadH + relBarGap + relBarH + 10 + relDetailH + relWarnH + relBoxPad;
-    const brandGap = 22, brandRuleGap = 18, brandH = 32;
-    const heroH = hPadTop + topRowH + titleH + scoreH + capH + relGap + relBoxH + brandGap + 1 + brandRuleGap + brandH + hPadBot;
+    const heroBrandGap = 22, brandRuleGap = 18, heroBrandH = 32;
+    const heroH = hPadTop + topRowH + titleH + scoreH + capH + relGap + relBoxH + heroBrandGap + 1 + brandRuleGap + heroBrandH + hPadBot;
 
     const hg = ctx.createLinearGradient(M, heroTop, M + CW, heroTop + heroH);
     hg.addColorStop(0, '#1C3350'); hg.addColorStop(0.5, '#13273F'); hg.addColorStop(1, '#0D1B2E');
@@ -1717,7 +1717,7 @@
     ctx.fillText(relDetailTxt, relTrackX, ry2 + 20);
     ry2 += relDetailH;
     if (relWarnTxt) { ctx.fillStyle = '#F5BE6B'; ctx.font = '600 18px ' + FONT; ctx.fillText(relWarnTxt, relTrackX, ry2 + 19); }
-    hy += relBoxH + brandGap;
+    hy += relBoxH + heroBrandGap;
 
     ctx.fillStyle = 'rgba(148,168,191,0.3)'; ctx.fillRect(heroX, hy, heroInnerW, 1);
     hy += 1 + brandRuleGap;
