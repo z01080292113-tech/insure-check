@@ -1837,9 +1837,9 @@
 
     // monthly premium ratio card
     const tone = statusTone(ev.status);
-    const badge = document.getElementById('ratioBadge');
-    badge.textContent = ev.status;
-    badge.className = 'status-pill ' + tone;
+    const ratioBadgeEl = document.getElementById('ratioBadge');
+    ratioBadgeEl.textContent = ev.status;
+    ratioBadgeEl.className = 'status-pill ' + tone;
     document.getElementById('ratioComment').textContent = ev.statusDesc;
     const gf = document.getElementById('gaugeFill');
     gf.style.width = ev.ratio === null ? '0%' : Math.min(100, Math.max(0, (ev.ratio / 20) * 100)).toFixed(1) + '%';
