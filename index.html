@@ -308,6 +308,7 @@
   .rel-detail { margin: 8px 0 0; font-size: 12px; color: #B9C8D9; }
   .rel-unknown { margin: 4px 0 0; font-size: 12px; font-weight: 600; color: #F5BE6B; }
   .rel-unknown:empty { display: none; }
+  .rel-unknown.done { color: #8FD6C8; }
 
   .pill-row { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
   .tier-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; padding: 7px 13px; border-radius: 999px; letter-spacing: -0.01em; }
@@ -2243,7 +2244,9 @@
     const relExtra = [];
     if (rel.unknown > 0) relExtra.push('잘 모름 ' + rel.unknown + '개는 증권으로 확인해 주세요');
     if (rel.missing > 0) relExtra.push('미입력 ' + rel.missing + '개');
-    document.getElementById('relUnknown').textContent = relExtra.length ? relExtra.join(' · ') : '모든 항목 확인 완료';
+    const relUnknownEl = document.getElementById('relUnknown');
+    relUnknownEl.textContent = relExtra.length ? relExtra.join(' · ') : '모든 항목 확인 완료';
+    relUnknownEl.className = 'rel-unknown' + (relExtra.length ? '' : ' done');
 
     document.getElementById('pillCheck').textContent = String(ev.checkList.length);
     document.getElementById('pillOpt').textContent = String(ev.optionalList.length);
