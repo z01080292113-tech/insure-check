@@ -1537,7 +1537,7 @@
     const rcLines = wrapText(ctx, ev.statusDesc, innerW);
     const hasPrem = state.premium !== null && state.premium !== undefined;
     const premiumTxt = hasPrem ? (Math.round(state.premium * 10000).toLocaleString('ko-KR') + '원') : '입력 전';
-    const ratioCardH = PAD + 56 + 20 + 16 + 42 + 18 + rcLines.length * 30 + 14 + 14 + 10 + 17 + PAD;
+    const ratioCardH = PAD + 56 + 20 + 16 + 42 + 18 + 20 + rcLines.length * 30 + 2 + 14 + 10 + 17 + PAD;
     const ratioBottom = ratioTop + ratioCardH;
     drawCardBox(ctx, M, ratioTop, CW, ratioCardH, BORDER);
 
@@ -1556,8 +1556,8 @@
     ctx.fillText(ev.ratio !== null ? (ev.ratio.toFixed(1) + '%') : '입력 전', innerX + innerW / 2, ry + 20 + 16 + 42);
     ry += 20 + 16 + 42 + 18;
     ctx.fillStyle = QUIET; ctx.font = '500 20px ' + FONT;
-    rcLines.forEach(function (ln, i) { ctx.fillText(ln, innerX, ry + i * 30); });
-    ry += rcLines.length * 30 + 14;
+    rcLines.forEach(function (ln, i) { ctx.fillText(ln, innerX, ry + 20 + i * 30); });
+    ry += 20 + rcLines.length * 30 + 2;
     roundRect(ctx, innerX, ry, innerW, 14, 7); ctx.fillStyle = TRACK; ctx.fill();
     if (ev.ratio !== null) {
       const gw = Math.max(14, innerW * Math.min(100, Math.max(0, ev.ratio / 20 * 100)) / 100);
