@@ -882,10 +882,13 @@
       const bx = 84 + (i % 2) * 376;
       const by = 290 + Math.floor(i / 2) * 36;
       ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.font = `600 20px ${font}`;
-      ctx.fillText(`${b[0]}  ${b[1]}점`, bx, by);
-      roundRect(ctx, bx + 178, by - 14, 160, 12, 6);
+      const label = `${b[0]}  ${b[1]}점`;
+      ctx.fillText(label, bx, by);
+      const barX = bx + ctx.measureText(label).width + 14;
+      const barW = Math.max(40, bx + 338 - barX);
+      roundRect(ctx, barX, by - 14, barW, 12, 6);
       ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.fill();
-      roundRect(ctx, bx + 178, by - 14, Math.max(8, 160 * b[1] / 100), 12, 6);
+      roundRect(ctx, barX, by - 14, Math.max(8, barW * b[1] / 100), 12, 6);
       ctx.fillStyle = '#FFFFFF'; ctx.fill();
     });
 
